@@ -1,0 +1,63 @@
+{
+  "expandableNodes": {
+    "One-off programs": {
+      "expanded": {
+        "nodes": [
+          {
+            "id": "eBay_Test_Script",
+            "label": "eBay Test Script",
+            "description": "Tests eBay inventory quantities"
+          },
+          {
+            "id": "Inventory_Monitor_CLI",
+            "label": "Inventory Monitor (CLI)",
+            "description": "Manages inventory via the command line"
+          },
+          {
+            "id": "Inventory_Monitor",
+            "label": "Inventory Monitor",
+            "description": "Monitors inventory levels"
+          },
+          {
+            "id": "Prefix_Mapping_CLI",
+            "label": "Prefix Mapping (CLI)",
+            "description": "Manages prefix mappings via the command line"
+          }
+        ],
+        "edges": [
+          {
+            "from": "eBay_Test_Script",
+            "to": "eBay"
+          },
+          {
+            "from": "eBay_Test_Script",
+            "to": "___OOS_scheduler_src_utils_database_ts"
+          },
+          {
+            "from": "Inventory_Monitor_CLI",
+            "to": "Inventory_Monitor"
+          },
+          {
+            "from": "Inventory_Monitor",
+            "to": "___OOS_scheduler_src_utils_database_operations_ts"
+          },
+          {
+            "from": "Inventory_Monitor",
+            "to": "Amazon"
+          },
+          {
+            "from": "Prefix_Mapping_CLI",
+            "to": "Prefixes"
+          }
+        ],
+        "layout": {
+          "type": "subgraph",
+          "cluster": true,
+          "label": "One-off Programs (Expanded)",
+          "rankdir": "TB",
+          "positioning": "maintain"
+        }
+      }
+    }
+  }
+}

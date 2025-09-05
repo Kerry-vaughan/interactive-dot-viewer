@@ -1,0 +1,305 @@
+/* Reset and base styles */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, sans-serif;
+    line-height: 1.6;
+    color: #333;
+    background-color: #f5f5f5;
+}
+
+/* Layout */
+.container {
+    max-width: 100%;
+    margin: 0 auto;
+    padding: 20px;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+}
+
+header {
+    text-align: center;
+    margin-bottom: 30px;
+    padding: 20px;
+    background: white;
+    border-radius: 8px;
+    box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+}
+
+header h1 {
+    color: #2c3e50;
+    margin-bottom: 10px;
+    font-size: 2rem;
+}
+
+header p {
+    color: #7f8c8d;
+    font-size: 1.1rem;
+}
+
+main {
+    flex: 1;
+    display: flex;
+    justify-content: center;
+    align-items: flex-start;
+}
+
+/* Graph container */
+.graph-container {
+    width: 100%;
+    max-width: 1200px;
+    background: white;
+    border-radius: 8px;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+    padding: 20px;
+    position: relative;
+    min-height: 600px;
+    overflow: auto;
+}
+
+.graph {
+    width: 100%;
+    height: auto;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+/* Loading and error states */
+.loading {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    height: 400px;
+    font-size: 1.2rem;
+    color: #7f8c8d;
+}
+
+.error {
+    background-color: #e74c3c;
+    color: white;
+    padding: 15px;
+    border-radius: 4px;
+    margin-bottom: 20px;
+    text-align: center;
+}
+
+.hidden {
+    display: none;
+}
+
+/* Graph styling */
+.graph svg {
+    max-width: 100%;
+    height: auto;
+    border: 1px solid #e0e0e0;
+    border-radius: 4px;
+    transition: all 0.3s ease;
+}
+
+/* Interactive elements */
+.graph svg g.node {
+    cursor: pointer;
+    transition: opacity 0.2s ease;
+}
+
+.graph svg g.node:hover {
+    opacity: 0.8;
+}
+
+/* Edge highlighting */
+.graph svg g.edge path {
+    transition: stroke-width 0.2s ease, stroke 0.2s ease;
+}
+
+.graph svg g.edge.highlighted path {
+    stroke-width: 3px !important;
+    stroke: #e74c3c !important;
+}
+
+.graph svg g.edge.highlighted polygon {
+    fill: #e74c3c !important;
+    stroke: #e74c3c !important;
+}
+
+/* Expansion icons */
+.graph svg g.expansion-icon {
+    transition: opacity 0.2s ease;
+}
+
+.graph svg g.expansion-icon:hover {
+    opacity: 0.8;
+}
+
+.graph svg g.expansion-icon circle {
+    transition: fill 0.2s ease;
+}
+
+.graph svg g.expansion-icon text {
+    pointer-events: none;
+    user-select: none;
+}
+
+/* Expanded state styling */
+.graph svg g.expansion-icon.expanded circle {
+    fill: #e74c3c !important;
+}
+
+.graph svg g.expansion-icon.expanded:hover circle {
+    fill: #c0392b !important;
+}
+
+/* Footer */
+footer {
+    text-align: center;
+    margin-top: 30px;
+    padding: 20px;
+    color: #7f8c8d;
+    font-size: 0.9rem;
+}
+
+/* Notification popup */
+.notification-popup {
+    position: fixed;
+    top: 20px;
+    right: 20px;
+    max-width: 400px;
+    background: white;
+    border-radius: 8px;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.15);
+    z-index: 1000;
+    animation: slideIn 0.3s ease-out;
+}
+
+.notification-popup.notification-warning {
+    border-left: 4px solid #e74c3c;
+}
+
+.notification-popup.notification-info {
+    border-left: 4px solid #3498db;
+}
+
+.notification-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 15px 20px 10px;
+    border-bottom: 1px solid #eee;
+}
+
+.notification-header h3 {
+    margin: 0;
+    color: #2c3e50;
+    font-size: 1.1rem;
+}
+
+.notification-close {
+    background: none;
+    border: none;
+    font-size: 1.5rem;
+    color: #7f8c8d;
+    cursor: pointer;
+    padding: 0;
+    width: 24px;
+    height: 24px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.notification-close:hover {
+    color: #e74c3c;
+}
+
+.notification-content {
+    padding: 10px 20px 20px;
+}
+
+.notification-content p {
+    margin: 0;
+    line-height: 1.5;
+    color: #555;
+    font-size: 0.95rem;
+}
+
+.notification-actions {
+    padding: 15px 20px 20px;
+    border-top: 1px solid #eee;
+    text-align: right;
+}
+
+.fix-it-button {
+    background: #e74c3c;
+    color: white;
+    border: none;
+    padding: 8px 16px;
+    border-radius: 4px;
+    font-size: 0.9rem;
+    cursor: pointer;
+    transition: background-color 0.2s ease;
+    font-weight: 500;
+}
+
+.fix-it-button:hover {
+    background: #c0392b;
+}
+
+@keyframes slideIn {
+    from {
+        transform: translateX(100%);
+        opacity: 0;
+    }
+    to {
+        transform: translateX(0);
+        opacity: 1;
+    }
+}
+
+/* Warning edge styling */
+.warning-edge {
+    pointer-events: none;
+}
+
+.warning-edge path {
+    animation: warningPulse 2s infinite;
+}
+
+@keyframes warningPulse {
+    0%, 100% {
+        opacity: 1;
+    }
+    50% {
+        opacity: 0.6;
+    }
+}
+
+/* Responsive design */
+@media (max-width: 768px) {
+    .container {
+        padding: 10px;
+    }
+    
+    header h1 {
+        font-size: 1.5rem;
+    }
+    
+    header p {
+        font-size: 1rem;
+    }
+    
+    .graph-container {
+        padding: 15px;
+        min-height: 400px;
+    }
+    
+    .notification-popup {
+        right: 10px;
+        left: 10px;
+        max-width: none;
+    }
+}

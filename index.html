@@ -1,0 +1,34 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Interactive DOT Viewer</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>Interactive DOT Graph Viewer</h1>
+            <p>Click on any node to highlight its connected edges</p>
+        </header>
+        
+        <main>
+            <div id="graph-container" class="graph-container">
+                <div id="loading" class="loading">Loading graph...</div>
+                <div id="error" class="error hidden"></div>
+                <div id="graph" class="graph"></div>
+            </div>
+        </main>
+        
+        <footer>
+            <p>Interactive visualization of call graph dependencies</p>
+        </footer>
+    </div>
+    
+    <!-- Viz.js library for DOT rendering -->
+    <script src="https://unpkg.com/viz.js@2.1.2/viz.js"></script>
+    <script src="https://unpkg.com/viz.js@2.1.2/full.render.js"></script>
+    <script src="app.js"></script>
+</body>
+</html>

@@ -1,0 +1,134 @@
+digraph CallGraph {
+    compound=true;
+    rankdir=TB;
+    node [shape=box, style=rounded];
+    edge [color=blue];
+    ranksep=1
+    splines=polyline;
+
+    // Node Definitions
+    "___OOS_scheduler_src_utils_config_ts" [label=<
+    <TABLE BORDER="0" CELLBORDER="0">
+    <TR><TD><B>Configuration Settings</B></TD></TR>
+    <TR><TD><FONT POINT-SIZE="12">Manages the app's settings.</FONT></TD></TR>
+    </TABLE>
+    >];
+    "___OOS_scheduler_src_utils_database_ts" [shape=cylinder label=<
+    <TABLE BORDER="0" CELLBORDER="0">
+    <TR><TD><B>Database Connection</B></TD></TR>
+    <TR><TD><FONT POINT-SIZE="12">Connects to the database.</FONT></TD></TR>
+    </TABLE>
+    >];
+    "___OOS_scheduler_src_utils_database_operations_ts" [shape=cylinder label=<
+    <TABLE BORDER="0" CELLBORDER="0">
+    <TR><TD><B>Database Operations</B></TD></TR>
+    <TR><TD><FONT POINT-SIZE="12">Performs database actions.</FONT></TD></TR>
+    </TABLE>
+    >];
+    "___OOS_scheduler_src_services_InventoryMonitoringService_ts" [label=<
+    <TABLE BORDER="0" CELLBORDER="0">
+    <TR><TD><B>Inventory Monitoring Service</B></TD></TR>
+    <TR><TD><FONT POINT-SIZE="12">Monitors inventory levels.</FONT></TD></TR>
+    </TABLE>
+    >];
+    "___OOS_scheduler_src_utils_google_sheets_ts" [label=<
+    <TABLE BORDER="0" CELLBORDER="0">
+    <TR><TD><B>Google Sheets</B></TD></TR>
+    <TR><TD><FONT POINT-SIZE="12">Makes requests to Google Sheets.</FONT></TD></TR>
+    </TABLE>
+    >];
+    "___OOS_scheduler_src_services_CorrelationManager_ts" [label=<
+    <TABLE BORDER="0" CELLBORDER="0">
+    <TR><TD><B>Correlation Manager</B></TD></TR>
+    <TR><TD><FONT POINT-SIZE="12">Manages item correlation.</FONT></TD></TR>
+    </TABLE>
+    >];
+    "___OOS_scheduler_src_services_NotificationManager_ts" [label=<
+    <TABLE BORDER="0" CELLBORDER="0">
+    <TR><TD><B>Notification Manager</B></TD></TR>
+    <TR><TD><FONT POINT-SIZE="12">Manages system notifications.</FONT></TD></TR>
+    </TABLE>
+    >];
+    "___OOS_scheduler_src_services_SchedulerService_ts" [label=<
+    <TABLE BORDER="0" CELLBORDER="0">
+    <TR><TD><B>Scheduler Service</B></TD></TR>
+    <TR><TD><FONT POINT-SIZE="12">Schedules tasks to run automatically.</FONT></TD></TR>
+    </TABLE>
+    >];
+    "___OOS_scheduler_src_index_ts" [label=<
+    <TABLE BORDER="0" CELLBORDER="0">
+    <TR><TD><B>Main Program</B></TD></TR>
+    <TR><TD><FONT POINT-SIZE="12">Starts the app.</FONT></TD></TR>
+    </TABLE>
+    >];
+    "Amazon" [label=<
+    <TABLE BORDER="0" CELLBORDER="0">
+    <TR><TD><B>Amazon</B></TD></TR>
+    <TR><TD><FONT POINT-SIZE="12">Gets Amazon data</FONT></TD></TR>
+    </TABLE>
+    >];
+    "eBay" [label=<
+    <TABLE BORDER="0" CELLBORDER="0">
+    <TR><TD><B>eBay</B></TD></TR>
+    <TR><TD><FONT POINT-SIZE="12">Gets eBay data</FONT></TD></TR>
+    </TABLE>
+    >];
+    "One-off programs" [label=<
+    <TABLE BORDER="0" CELLBORDER="0">
+    <TR><TD><B>One-off programs</B></TD></TR>
+    <TR><TD><FONT POINT-SIZE="12">Executes parts of the program once.</FONT></TD></TR>
+    <TR><TD><FONT POINT-SIZE="16" COLOR="red">⚠</FONT></TD></TR>
+    </TABLE>
+    >];
+    "Prefixes" [label=<
+    <TABLE BORDER="0" CELLBORDER="0">
+    <TR><TD><B>Prefixes</B></TD></TR>
+    <TR><TD><FONT POINT-SIZE="12">Defined and manages prefixes</FONT></TD></TR>
+    </TABLE>
+    >];
+    "System health and stability" [label=<
+    <TABLE BORDER="0" CELLBORDER="0">
+    <TR><TD><B>System health and stability</B></TD></TR>
+    <TR><TD><FONT POINT-SIZE="12">Adapts to failures of external systems</FONT></TD></TR>
+    </TABLE>
+    >];
+
+    // Subgraph for External Services
+    subgraph cluster_External {
+ label = <<b>External</b>>;
+        style=dashed;
+        color=gray;
+        node [color=white];
+
+        "Amazon";
+        "eBay";
+        "___OOS_scheduler_src_utils_google_sheets_ts";
+        "___OOS_scheduler_src_utils_database_ts";
+    }
+
+    // Edge Definitions
+    "Amazon" -> "___OOS_scheduler_src_utils_config_ts" [arrowhead=normal];
+    "___OOS_scheduler_src_utils_database_ts" -> "___OOS_scheduler_src_utils_config_ts" [arrowhead=normal];
+    "___OOS_scheduler_src_services_InventoryMonitoringService_ts" -> "Amazon" [arrowhead=normal];
+    "___OOS_scheduler_src_services_InventoryMonitoringService_ts" -> "___OOS_scheduler_src_utils_database_operations_ts" [arrowhead=normal];
+    "___OOS_scheduler_src_utils_google_sheets_ts" -> "___OOS_scheduler_src_utils_config_ts" [arrowhead=normal];
+    "Prefixes" -> "___OOS_scheduler_src_utils_database_operations_ts" [arrowhead=normal];
+    "___OOS_scheduler_src_services_CorrelationManager_ts" -> "___OOS_scheduler_src_utils_config_ts" [arrowhead=normal];
+    "___OOS_scheduler_src_services_CorrelationManager_ts" -> "___OOS_scheduler_src_utils_google_sheets_ts" [arrowhead=normal];
+    "___OOS_scheduler_src_services_CorrelationManager_ts" -> "Prefixes" [arrowhead=normal];
+    "___OOS_scheduler_src_services_CorrelationManager_ts" -> "___OOS_scheduler_src_utils_database_operations_ts" [arrowhead=normal];
+    "___OOS_scheduler_src_services_SchedulerService_ts" -> "___OOS_scheduler_src_services_NotificationManager_ts" [arrowhead=normal];
+    "___OOS_scheduler_src_services_SchedulerService_ts" -> "___OOS_scheduler_src_services_CorrelationManager_ts" [arrowhead=normal];
+    "___OOS_scheduler_src_services_SchedulerService_ts" -> "___OOS_scheduler_src_services_InventoryMonitoringService_ts" [arrowhead=normal];
+    "___OOS_scheduler_src_services_SchedulerService_ts" -> "___OOS_scheduler_src_utils_database_operations_ts" [arrowhead=normal];
+    "___OOS_scheduler_src_services_SchedulerService_ts" -> "eBay" [arrowhead=normal];
+    "___OOS_scheduler_src_services_SchedulerService_ts" -> "Prefixes" [arrowhead=normal];
+    "System health and stability" -> "___OOS_scheduler_src_utils_database_ts" [arrowhead=normal];
+    "System health and stability" -> "___OOS_scheduler_src_utils_google_sheets_ts" [arrowhead=normal];
+    "System health and stability" -> "eBay" [arrowhead=normal];
+    "System health and stability" -> "Amazon" [arrowhead=normal];
+    "System health and stability" -> "___OOS_scheduler_src_utils_database_operations_ts" [arrowhead=normal];
+    "___OOS_scheduler_src_index_ts" -> "___OOS_scheduler_src_utils_config_ts" [arrowhead=normal];
+    "___OOS_scheduler_src_index_ts" -> "___OOS_scheduler_src_services_SchedulerService_ts" [arrowhead=normal];
+
+}
